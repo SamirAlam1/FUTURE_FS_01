@@ -1,0 +1,13 @@
+{
+  "name": "samir-alam-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack developer portfolio and headless admin CMS",
+  "scripts": {
+    "dev:backend": "npm --prefix Back-end run dev",
+    "dev:frontend": "npm --prefix Front-end run dev",
+    "build:frontend": "npm --prefix Front-end run build",
+    "test:backend": "npm --prefix Back-end test",
+    "seed": "npm --prefix Back-end run seed"
+  }
+}
