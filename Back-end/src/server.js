@@ -47,7 +47,7 @@ app.disable('x-powered-by')
 app.set('trust proxy', 1)
 
 // ─── CORS ──────────────────────────────────────────────────────
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+const allowedOrigins = (process.env.FRONTEND_URL || 'https://samiralam-portfolio.vercel.app')
   .split(',').map(s => s.trim().replace(/\/+$/, '')).filter(Boolean)
 
 app.use(cors({
