@@ -1,11 +1,12 @@
 /**
  * Centralised API client.
  * Authentication uses an httpOnly cookie set by the backend.
- * Uses VITE_API_URL when configured, defaulting to same-origin /api
- * (handled by Vite proxy in dev and Vercel rewrites in production).
+ * All API requests use the same-origin /api path.
+ * Vercel rewrites forward production requests to the Render backend.
+ * Vite proxy handles development requests.
  */
 
-export const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '')
+export const API_BASE = '/api'
 
 type Options = Omit<RequestInit, 'credentials'>
 
@@ -35,7 +36,11 @@ export async function apiFetch<T = unknown>(
 
   const data: T = await res.json().catch(() => null as T)
 
-  return { ok: res.ok, status: res.status, data }
+  return {
+    ok: res.ok,
+    status: res.status,
+    data,
+  }
 }
 
 export async function apiRequest<T = unknown>(
@@ -43,6 +48,10 @@ export async function apiRequest<T = unknown>(
   options: Options = {},
 ): Promise<T> {
   const response = await apiFetch<T>(path, options)
-  if (!response.ok) throw new Error(`API request failed (${response.status})`)
+
+  if (!response.ok) {
+    throw new Error(`API request failed (${response.status})`)
+  }
+
   return response.data
 }
