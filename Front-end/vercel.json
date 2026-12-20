@@ -35,7 +35,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-G9v+QmIY1p+2LMeH3fFQy+ic+PB/lTw7ARkWjwr+BDk=' 'sha256-+u+xy+n+n7wAzH5dk6VcUw7pQe9ZnEkmJ2vtWUoBwZ0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; connect-src 'self' https://api.samiralam.dev https://portfolio-backend-gp0y.onrender.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-G9v+QmIY1p+2LMeH3fFQy+ic+PB/lTw7ARkWjwr+BDk=' 'sha256-+u+xy+n+n7wAzH5dk6VcUw7pQe9ZnEkmJ2vtWUoBwZ0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; connect-src 'self' https://api.samiralam.dev https://future-fs-01-9usc.onrender.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
