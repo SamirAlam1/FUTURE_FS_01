@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://portfolio-backend-gp0y.onrender.com/api/:path*"
+      "destination": "https://future-fs-01-9usc.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
