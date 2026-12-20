@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { SKILLS, SKILL_CATEGORIES } from '../data/portfolio'
+import { SKILL_CATEGORIES } from '../data/portfolio'
 import { API_BASE } from '../lib/api'
 
 type Skill = { _id?: string; id?: string; name: string; category: string; proficiency: number; order?: number }
 
 export default function Skills() {
   const ref = useRef<HTMLElement>(null)
-  const [skills, setSkills] = useState<Skill[]>(SKILLS)
+  const [skills, setSkills] = useState<Skill[]>([])
 
   useEffect(() => {
     fetch(`${API_BASE}/skills`)
       .then(r => { if (!r.ok) throw new Error('fetch failed'); return r.json() })
       .then(result => {
-        if (Array.isArray(result?.data) && result.data.length > 0) {
+        if (Array.isArray(result?.data)) {
           setSkills([...result.data].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)))
         }
       })
-      .catch(() => { /* keep static fallback */ })
+      .catch(() => setSkills([]))
   }, [])
 
   useEffect(() => {

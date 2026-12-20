@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PROJECTS } from '../data/portfolio'
 import { API_BASE } from '../lib/api'
 
 type Project = {
@@ -185,8 +184,7 @@ export default function ProjectsPreview() {
             : []
 
         if (!cancelled) {
-          const source = data.length > 0 ? data : (PROJECTS as Project[])
-          const featuredProjects = source
+          const featuredProjects = data
             .filter(project => project.featured === true)
             .sort((a, b) => {
               const orderDifference =
@@ -203,11 +201,8 @@ export default function ProjectsPreview() {
       })
       .catch(() => {
         if (!cancelled) {
-          const fallback = (PROJECTS as Project[])
-            .filter(project => project.featured === true)
-            .slice(0, 3)
-          setProjects(fallback)
-          setError(false)
+          setProjects([])
+          setError(true)
         }
       })
       .finally(() => {

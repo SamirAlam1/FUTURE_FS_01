@@ -192,6 +192,32 @@ const certificationSchema = new Schema(
   { timestamps: true },
 )
 
+// ─── Profile (single-document CMS record) ─────────────────────
+
+const profileSchema = new Schema(
+  {
+    name: { type: String, default: '', trim: true, maxlength: 150 },
+    firstName: { type: String, default: '', trim: true, maxlength: 80 },
+    title: { type: String, default: '', trim: true, maxlength: 150 },
+    location: { type: String, default: '', trim: true, maxlength: 150 },
+    email: { type: String, default: '', trim: true, maxlength: 200 },
+    bio: { type: String, default: '', trim: true, maxlength: 5000 },
+    github: { type: String, default: '', trim: true, maxlength: 500 },
+    linkedin: { type: String, default: '', trim: true, maxlength: 500 },
+  },
+  { timestamps: true },
+)
+
+// ─── Resume (single-document CMS record) ──────────────────────
+
+const resumeSchema = new Schema(
+  {
+    title: { type: String, default: '', trim: true, maxlength: 200 },
+    url: { type: String, default: '', trim: true, maxlength: 1000 },
+  },
+  { timestamps: true },
+)
+
 // ─── Message ──────────────────────────────────────────────────
 
 const messageSchema = new Schema(
@@ -243,5 +269,7 @@ module.exports = {
   Education: model('Education', educationSchema),
   Experience: model('Experience', experienceSchema),
   Certification: model('Certification', certificationSchema),
+  Profile: model('Profile', profileSchema),
+  Resume: model('Resume', resumeSchema),
   Message: model('Message', messageSchema),
 }

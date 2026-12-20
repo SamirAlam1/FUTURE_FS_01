@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DEVELOPER } from "../data/portfolio";
+import { useProfile } from "../contexts/ProfileContext";
 
 const WORDS = [
   "softwares",
@@ -77,6 +77,7 @@ function MapPinIcon() {
 }
 
 export default function Hero() {
+  const { profile, resume } = useProfile();
   const [wordIdx, setWordIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [phase, setPhase] = useState<"typing" | "pause" | "erasing">("typing");
@@ -152,7 +153,7 @@ export default function Hero() {
             >
               <img
                 src="/P_Image.jpg"
-                alt={`${DEVELOPER.name} — Full-Stack Developer`}
+                alt={`${profile.name || 'Portfolio'} — ${profile.title || 'Profile'}`}
                 className="w-full h-full object-cover"
                 style={{
                   filter: "grayscale(65%) contrast(1.08)",
@@ -208,7 +209,7 @@ export default function Hero() {
               className={`text-body-lg ${revealClass(2)}`}
               style={{ color: "var(--text-secondary)", maxWidth: "500px" }}
             >
-              I'm {DEVELOPER.firstName} — a full-stack developer who builds
+              I'm {profile.firstName || profile.name || ''} — {profile.title || 'a full-stack developer'} who builds
               fast, reliable web applications with the MERN stack. From clean
               interfaces to the systems behind them.
             </p>
@@ -218,8 +219,8 @@ export default function Hero() {
               className={`flex flex-wrap items-center gap-3 ${revealClass(3)}`}
             >
               <a
-                href="/Samir-Alam-Resume.pdf"
-                download="Samir-Alam-Resume.pdf"
+                href={resume.url || '#'}
+                download={resume.title || 'Resume'}
                 className="btn-primary btn-beam"
               >
                 <DownloadIcon />
@@ -238,9 +239,9 @@ export default function Hero() {
             <div
               className={`flex items-center gap-4 flex-wrap ${revealClass(4)}`}
             >
-              {DEVELOPER.socials.github && (
+              {profile.github && (
                 <a
-                  href={DEVELOPER.socials.github}
+                  href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
@@ -249,9 +250,9 @@ export default function Hero() {
                   <GithubIcon />
                 </a>
               )}
-              {DEVELOPER.socials.linkedin && (
+              {profile.linkedin && (
                 <a
-                  href={DEVELOPER.socials.linkedin}
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
@@ -269,7 +270,7 @@ export default function Hero() {
                 style={{ color: "var(--text-muted)" }}
               >
                 <MapPinIcon />
-                {DEVELOPER.location}
+                {profile.location}
               </div>
             </div>
 
@@ -323,7 +324,7 @@ export default function Hero() {
                 <img
                   // src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=760&h=1013&fit=crop&auto=format"
                   src="/P_Image.jpg"
-                  alt={`${DEVELOPER.name} — Full-Stack Developer`}
+                  alt={`${profile.name || 'Portfolio'} — ${profile.title || 'Profile'}`}
                   width={760}
                   height={1013}
                   className="w-full h-full object-cover"

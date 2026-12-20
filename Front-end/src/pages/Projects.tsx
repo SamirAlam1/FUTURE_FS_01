@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { PROJECTS, PROJECT_CATEGORIES } from '../data/portfolio'
+import { PROJECT_CATEGORIES } from '../data/portfolio'
 import { API_BASE } from '../lib/api'
 
 type Project = {
@@ -261,14 +261,14 @@ export default function Projects() {
             : []
 
         if (!cancelled) {
-          setProjects(data.length > 0 ? data : (PROJECTS as Project[]))
+          setProjects(data)
           setError(false)
         }
       })
       .catch(() => {
         if (!cancelled) {
-          setProjects(PROJECTS as Project[])
-          setError(false)
+          setProjects([])
+          setError(true)
         }
       })
       .finally(() => {

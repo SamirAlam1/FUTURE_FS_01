@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { CERTIFICATIONS } from '../data/portfolio'
 import { API_BASE } from '../lib/api'
 
 type CertificationItem = {
@@ -54,7 +53,7 @@ export default function Certifications() {
 
   const [certifications, setCertifications] = useState<
     CertificationItem[]
-  >(CERTIFICATIONS as CertificationItem[])
+  >([])
 
   useEffect(() => {
     fetch(`${API_BASE}/certifications`)
@@ -66,7 +65,7 @@ export default function Certifications() {
         return response.json()
       })
       .then(result => {
-        if (Array.isArray(result?.data) && result.data.length > 0) {
+        if (Array.isArray(result?.data)) {
           setCertifications(
             [...result.data].sort(
               (a, b) => (a.order ?? 0) - (b.order ?? 0),
@@ -75,8 +74,7 @@ export default function Certifications() {
         }
       })
       .catch(() => {
-        // Keep static portfolio data as fallback.
-        setCertifications(CERTIFICATIONS as CertificationItem[])
+        setCertifications([])
       })
   }, [])
 

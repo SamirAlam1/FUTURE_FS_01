@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
 import { useScrollSpy } from "../hooks/useScrollSpy";
-import { DEVELOPER } from "../data/portfolio";
+import { useProfile } from "../contexts/ProfileContext";
 
 const NAV_LINKS = [
   { label: "Home", id: "hero" },
@@ -15,13 +15,6 @@ const NAV_LINKS = [
 ];
 
 const NAV_IDS = NAV_LINKS.map((link) => link.id);
-
-const INITIALS = DEVELOPER.name
-  .split(" ")
-  .map((word) => word[0])
-  .join("")
-  .toUpperCase()
-  .slice(0, 2);
 
 function MoonIcon() {
   return (
@@ -94,6 +87,8 @@ function MenuIcon({ open }: { open: boolean }) {
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
+  const { profile } = useProfile();
+  const initials = (profile.name || '').split(' ').map(word => word[0] || '').join('').toUpperCase().slice(0, 2);
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -261,14 +256,14 @@ export default function Navbar() {
                 e.currentTarget.style.boxShadow = "none";
               }}
             >
-              {INITIALS}
+              {initials}
             </div>
 
             <span
               className="text-[14px] font-semibold tracking-tight hidden sm:block"
               style={{ color: "var(--text-primary)" }}
             >
-              {DEVELOPER.name}
+              {profile.name || ''}
             </span>
           </Link>
 

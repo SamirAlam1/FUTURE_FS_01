@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { EDUCATION } from '../data/portfolio'
 import { API_BASE } from '../lib/api'
 
 type EducationEntry = {
@@ -87,11 +86,11 @@ export default function Education() {
           }),
         )
 
-        setEntries(normalized.length > 0 ? normalized : EDUCATION)
+        setEntries(normalized)
       } catch {
         if (cancelled) return
 
-        setEntries(EDUCATION)
+        setEntries([])
       } finally {
         if (!cancelled) {
           setLoading(false)

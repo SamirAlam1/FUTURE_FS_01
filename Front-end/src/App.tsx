@@ -6,6 +6,7 @@ import {
 } from 'react-router-dom'
 
 import { ThemeProvider } from './contexts/ThemeContext'
+import { ProfileProvider } from './contexts/ProfileContext'
 
 import Home from './pages/Home'
 import Projects from './pages/Projects'
@@ -20,6 +21,7 @@ import EducationList from './pages/admin/EducationList'
 import ExperienceList from './pages/admin/ExperienceList'
 import CertificationsList from './pages/admin/CertificationList'
 import Messages from './pages/admin/Messages'
+import ProfileResume from './pages/admin/ProfileResume'
 
 function NotFound() {
   return (
@@ -57,7 +59,8 @@ function NotFound() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      <ProfileProvider>
+        <BrowserRouter>
         <Routes>
           {/* ───────────────── Public ───────────────── */}
 
@@ -131,6 +134,11 @@ export default function App() {
               element={<CertificationsList />}
             />
 
+            <Route
+              path="profile-resume"
+              element={<ProfileResume />}
+            />
+
             {/* Messages */}
             <Route
               path="messages"
@@ -145,7 +153,8 @@ export default function App() {
             element={<NotFound />}
           />
         </Routes>
-      </BrowserRouter>
+        </BrowserRouter>
+      </ProfileProvider>
     </ThemeProvider>
   )
 }

@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
-import { DEVELOPER } from '../data/portfolio'
+import { useProfile } from '../contexts/ProfileContext'
 import { apiFetch } from '../lib/api'
 
 /* =========================
@@ -513,6 +513,7 @@ function RPSGame() {
 ========================= */
 
 export default function Contact() {
+  const { profile } = useProfile()
   const ref = useRef<HTMLElement>(null)
   const [activeTab, setActiveTab] = useState<'form' | 'game'>('form')
 
@@ -546,17 +547,17 @@ export default function Contact() {
   }, [])
 
   const socials = [
-    DEVELOPER.socials.github
+    profile.github
       ? {
-          href: DEVELOPER.socials.github,
+          href: profile.github,
           label: 'GitHub',
           icon: <GithubIcon />,
         }
       : null,
 
-    DEVELOPER.socials.linkedin
+    profile.linkedin
       ? {
-          href: DEVELOPER.socials.linkedin,
+          href: profile.linkedin,
           label: 'LinkedIn',
           icon: <LinkedInIcon />,
         }
@@ -640,7 +641,7 @@ export default function Contact() {
               </p>
 
               <a
-                href={'mailto:' + DEVELOPER.email}
+                href={'mailto:' + (profile.email || '')}
                 className="inline-flex items-center gap-2 text-[17px] sm:text-[18px] font-semibold link-underline"
                 style={{
                   color: 'var(--text-primary)',
@@ -657,7 +658,7 @@ export default function Contact() {
                   <MailIcon />
                 </span>
 
-                <span>{DEVELOPER.email}</span>
+                <span>{profile.email || ''}</span>
               </a>
             </div>
 

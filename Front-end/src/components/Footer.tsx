@@ -1,7 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { DEVELOPER } from '../data/portfolio'
-
-const INITIALS = DEVELOPER.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2)
+import { useProfile } from '../contexts/ProfileContext'
 
 const NAV = [
   { label: 'Home',           href: '#hero' },
@@ -23,6 +21,8 @@ function ArrowUpIcon() {
 }
 
 export default function Footer() {
+  const { profile } = useProfile()
+  const initials = (profile.name || '').split(' ').map(w => w[0] || '').join('').toUpperCase().slice(0, 2)
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -55,10 +55,10 @@ export default function Footer() {
                 className="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold select-none"
                 style={{ backgroundColor: 'var(--footer-text)', color: 'var(--footer-bg)' }}
               >
-                {INITIALS}
+                {initials}
               </div>
               <span className="text-[14px] font-semibold" style={{ color: 'var(--footer-text)' }}>
-                {DEVELOPER.name}
+                {profile.name || ''}
               </span>
             </div>
             <p
@@ -68,9 +68,9 @@ export default function Footer() {
               Full-Stack Engineer. Building reliable products with the MERN stack.
             </p>
             <div className="flex items-center gap-2">
-              {DEVELOPER.socials.github && (
+              {profile.github && (
                 <a
-                  href={DEVELOPER.socials.github}
+                  href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
@@ -90,9 +90,9 @@ export default function Footer() {
                   <GithubIcon />
                 </a>
               )}
-              {DEVELOPER.socials.linkedin && (
+              {profile.linkedin && (
                 <a
-                  href={DEVELOPER.socials.linkedin}
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -152,7 +152,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <a
-                  href={`mailto:${DEVELOPER.email}`}
+                  href={`mailto:${profile.email || ''}`}
                   className="text-small link-underline"
                   style={linkStyle}
                   onMouseEnter={linkHover}
@@ -182,7 +182,7 @@ export default function Footer() {
           style={{ borderTop: '1px solid var(--footer-border)' }}
         >
           <p className="text-small" style={{ color: 'var(--footer-muted)' }}>
-            © {new Date().getFullYear()} {DEVELOPER.name}. Designed &amp; built with care.
+            © {new Date().getFullYear()} {profile.name || ''}. Designed &amp; built with care.
           </p>
           <div className="flex items-center gap-3">
             <Link

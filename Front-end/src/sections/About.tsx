@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { DEVELOPER } from '../data/portfolio'
+import { useProfile } from '../contexts/ProfileContext'
 
 export default function About() {
+  const { profile } = useProfile()
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -29,7 +30,7 @@ export default function About() {
   const snapshot = [
     { label: 'Primary stack',  value: 'MERN + TypeScript' },
     { label: 'Focus area',     value: 'Full-Stack Web' },
-    { label: 'Location',       value: DEVELOPER.location },
+    { label: 'Location',       value: profile.location || '' },
     { label: 'Status',         value: 'Open to roles' },
     { label: 'Contact',        value: 'sa0409716@gmail.com' },
   ]
@@ -68,7 +69,7 @@ export default function About() {
               className="space-y-4 text-body-lg"
               style={{ color: 'var(--text-secondary)' }}
             >
-              {DEVELOPER.bio.split('\n\n').map((para, i) => (
+              {(profile.bio || '').split('\n\n').filter(Boolean).map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>

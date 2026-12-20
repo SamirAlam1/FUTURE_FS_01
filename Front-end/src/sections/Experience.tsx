@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { EXPERIENCE } from '../data/portfolio'
 import { apiFetch } from '../lib/api'
 
 type ExperienceItem = {
@@ -44,7 +43,7 @@ export default function Experience() {
   const ref = useRef<HTMLElement>(null)
 
   const [experiences, setExperiences] = useState<ExperienceItem[]>(
-    EXPERIENCE as ExperienceItem[],
+    [] as ExperienceItem[],
   )
 
   useEffect(() => {
@@ -63,8 +62,7 @@ export default function Experience() {
         }
       })
       .catch(() => {
-        // Keep static portfolio data as fallback.
-        setExperiences(EXPERIENCE as ExperienceItem[])
+        setExperiences([])
       })
   }, [])
 

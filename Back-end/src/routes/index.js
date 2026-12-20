@@ -3,7 +3,7 @@ const { login, logout, getMe, changePassword }                         = require
 const { getProjects, getProject, createProject, updateProject, deleteProject } = require('../controllers/projectsController')
 const { submitContact, getMessages, markRead, deleteMessage }           = require('../controllers/messagesController')
 const crudController                                                    = require('../controllers/crudController')
-const { Skill, Education, Experience, Certification }                   = require('../models')
+const { Skill, Education, Experience, Certification, Profile, Resume }   = require('../models')
 const { protect }                                                       = require('../middleware/auth')
 
 const router = express.Router()
@@ -44,6 +44,41 @@ resource('skills',         Skill)
 resource('education',      Education)
 resource('experience',     Experience)
 resource('certifications', Certification)
+
+// ── Public + Admin: singleton Profile and Resume ──────────────
+const singleton = (path, Model) => {
+  router.get(`/${path}`, async (req, res, next) => {
+    try {
+      const item = await Model.findOne().sort({ updatedAt: -1 })
+      res.json({ success: true, data: item })
+    } catch (error) {
+      next(error)
+    }
+  })
+  router.put(`/admin/${path}`, protect, async (req, res, next) => {
+    try {
+      const allowed = Object.keys(Model.schema.paths).filter(
+        key => !['_id', '__v', 'createdAt', 'updatedAt'].includes(key),
+      )
+      const updates = {}
+      for (const key of allowed) {
+        if (Object.prototype.hasOwnProperty.call(req.body, key)) updates[key] = req.body[key]
+      }
+      const item = await Model.findOneAndUpdate({}, updates, {
+        new: true,
+        upsert: true,
+        setDefaultsOnInsert: true,
+        runValidators: true,
+      })
+      res.json({ success: true, data: item })
+    } catch (error) {
+      next(error)
+    }
+  })
+}
+
+singleton('profile', Profile)
+singleton('resume', Resume)
 
 // ── Contact ───────────────────────────────────────────────────
 router.post('/contact', submitContact)

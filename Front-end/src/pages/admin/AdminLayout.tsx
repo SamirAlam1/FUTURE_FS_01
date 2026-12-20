@@ -13,6 +13,7 @@ const NAV = [
   { label: 'Education',      href: '/admin/education' },
   { label: 'Experience',     href: '/admin/experience' },
   { label: 'Certifications', href: '/admin/certifications' },
+  { label: 'Profile & Resume', href: '/admin/profile-resume' },
   { label: 'Messages',       href: '/admin/messages' },
 ]
 

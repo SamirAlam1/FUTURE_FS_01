@@ -37,3 +37,12 @@ export async function apiFetch<T = unknown>(
 
   return { ok: res.ok, status: res.status, data }
 }
+
+export async function apiRequest<T = unknown>(
+  path: string,
+  options: Options = {},
+): Promise<T> {
+  const response = await apiFetch<T>(path, options)
+  if (!response.ok) throw new Error(`API request failed (${response.status})`)
+  return response.data
+}
