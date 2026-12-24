@@ -130,7 +130,7 @@ export default function Hero() {
       className="hero-grid relative min-h-[100svh] flex flex-col justify-center pt-[60px]"
       style={{ backgroundColor: "var(--bg)" }}
     >
-      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 w-full py-16 md:py-24">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 w-full py-12 md:py-16">
         {/*
           RESPONSIVE GRID:
           - Mobile (<lg / <1024px): single column, image hidden
