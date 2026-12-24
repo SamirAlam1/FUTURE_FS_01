@@ -170,8 +170,11 @@ export const SKILL_CATEGORIES = [
   'Languages',
   'Frontend',
   'Backend',
-  'Database',
+  'Frameworks',
+  'Database & ORM',
   'Tools',
+  'AI & Generative AI',
+  'Testing',
 ]
 
 /* ─── Education ──────────────────────────────────────────── */
