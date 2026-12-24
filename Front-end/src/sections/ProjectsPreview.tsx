@@ -217,7 +217,7 @@ export default function ProjectsPreview() {
   return (
     <section
       id="projects"
-      className="py-8 md:py-12 scroll-mt-20"
+      className="py-12 md:py-16 scroll-mt-20"
       style={{ backgroundColor: 'var(--bg)' }}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
