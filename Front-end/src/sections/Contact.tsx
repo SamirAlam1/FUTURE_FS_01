@@ -576,7 +576,7 @@ export default function Contact() {
     <section
       id="contact"
       ref={ref}
-      className="py-20 md:py-28 border-t"
+      className="py-12 md:py-16 border-t"
       style={{
         backgroundColor: 'var(--surface)',
         borderColor: 'var(--border)',
