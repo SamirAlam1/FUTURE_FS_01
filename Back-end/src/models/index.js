@@ -19,7 +19,7 @@ const skillSchema = new Schema(
     category: {
       type: String,
       required: true,
-      enum: ['Languages', 'Frontend', 'Backend', 'Database', 'Tools'],
+      enum: ['Languages', 'Frontend', 'Backend', 'Database', 'Tools', 'Framework'],
     },
     proficiency: {
       type: Number,
