@@ -39,7 +39,7 @@ export default function About() {
     <section
       id="about"
       ref={ref}
-      className="py-20 md:py-28"
+      className="py-12 md:py-16"
       style={{ backgroundColor: 'var(--bg)' }}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
