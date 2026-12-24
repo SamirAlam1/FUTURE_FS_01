@@ -103,7 +103,7 @@ export default function Certifications() {
     <section
       id="certifications"
       ref={ref}
-      className="py-20 md:py-28 border-t"
+      className="py-12 md:py-16 border-t"
       style={{
         backgroundColor: 'var(--bg)',
         borderColor: 'var(--border)',
