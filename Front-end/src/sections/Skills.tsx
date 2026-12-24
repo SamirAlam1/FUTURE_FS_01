@@ -43,7 +43,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={ref}
-      className="py-20 md:py-28 border-t"
+      className="py-12 md:py-16 border-t"
       style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
