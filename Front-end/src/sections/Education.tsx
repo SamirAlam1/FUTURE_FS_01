@@ -86,7 +86,12 @@ export default function Education() {
           }),
         )
 
-        setEntries(normalized)
+        // Sort education entries by latest start year first.
+        const sortedEntries = [...normalized].sort(
+          (a, b) => Number(b.startYear) - Number(a.startYear)
+        )
+
+        setEntries(sortedEntries)
       } catch {
         if (cancelled) return
 
@@ -179,6 +184,34 @@ export default function Education() {
           ) : (
             <div className="space-y-5">
 
+              {/* Ongoing - First */}
+              <div className="flex gap-5 sm:gap-8">
+
+                <div className="hidden sm:flex flex-col items-center shrink-0 pt-4 w-[23px]">
+                  <div
+                    className="w-3 h-3 rounded-full"
+                    style={{
+                      backgroundColor: 'var(--border)',
+                      border: '2px solid var(--bg)',
+                    }}
+                  />
+                </div>
+
+                <div
+                  className="flex-1 px-5 py-4 rounded-xl text-small leading-relaxed"
+                  style={{
+                    border: '1px dashed var(--accent)',
+                    backgroundColor: 'var(--accent-surface)',
+                    color: 'var(--accent-text)',
+                  }}
+                >
+                  Ongoing learning through open-source contribution,
+                  technical documentation, and personal projects.
+                </div>
+
+              </div>
+
+              {/* Education Entries */}
               {entries.map(edu => (
                 <div
                   key={edu.id}
@@ -339,33 +372,6 @@ export default function Education() {
                   No education information available.
                 </div>
               )}
-
-              {/* Ongoing */}
-              <div className="flex gap-5 sm:gap-8">
-
-                <div className="hidden sm:flex flex-col items-center shrink-0 pt-4 w-[23px]">
-                  <div
-                    className="w-3 h-3 rounded-full"
-                    style={{
-                      backgroundColor: 'var(--border)',
-                      border: '2px solid var(--bg)',
-                    }}
-                  />
-                </div>
-
-                <div
-                  className="flex-1 px-5 py-4 rounded-xl text-small leading-relaxed"
-                  style={{
-                    border: '1px dashed var(--accent)',
-                    backgroundColor: 'var(--accent-surface)',
-                    color: 'var(--accent-text)',
-                  }}
-                >
-                  Ongoing learning through open-source contribution,
-                  technical documentation, and personal projects.
-                </div>
-
-              </div>
 
             </div>
           )}
