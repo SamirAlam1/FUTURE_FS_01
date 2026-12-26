@@ -119,14 +119,21 @@ export default function ProjectsList() {
     loadProjects()
   }, [])
 
-  const filtered = projects.filter(project => {
-    const query = search.toLowerCase()
+  const filtered = [...projects]
+    .sort((a, b) => {
+      const yearA = Number(a.year) || 0
+      const yearB = Number(b.year) || 0
 
-    return (
-      project.title.toLowerCase().includes(query) ||
-      project.category.toLowerCase().includes(query)
-    )
-  })
+      return yearB - yearA
+    })
+    .filter(project => {
+      const query = search.toLowerCase()
+
+      return (
+        project.title.toLowerCase().includes(query) ||
+        project.category.toLowerCase().includes(query)
+      )
+    })
 
   const openNew = () => {
     setForm({
